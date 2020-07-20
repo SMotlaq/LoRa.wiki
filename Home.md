@@ -6,8 +6,7 @@ then import them into your main.c:
 ```bash
 #include "LoRa.h"
 ```
-## Usage
-### Initial configuration
+## Initial configuration
 First of all, you have to create a LoRa object globaly:
 ```bash
 /* USER CODE BEGIN PV */
@@ -84,3 +83,31 @@ POWER_20db  20db
 ### Over current protection
 The max current must be a multiple of 5 if it is less than 120, and must be a multiple of 10 if it is greater than 120.
 Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com/SMotlaq/LoRa_third/blob/master/OCP_values.xlsx?raw=true) to know allowed currents.
+
+## Usage
+After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
+
+```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
+### Arguments
+* LoRa: Your LoRa object
+* data: A pointer to the data you wanna send
+* length: Size of your data in Bytes
+* timeOut: Timeout in milliseconds
+### Returns:
+* 1 in case of success, 0 in case of timeout
+
+### Example:
+1. 
+```bash
+char*  send_data;
+send_data = "Hello world!";
+LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100);
+```  
+2.
+```bash
+char*  send_data;
+send_data = "Hello world!";
+if(LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100) == 1){
+   HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+}
+```  
