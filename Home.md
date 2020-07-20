@@ -1,7 +1,7 @@
 # LoRa module (SX1278) library for STM32 and HAL
 
 ## Installation
-From the Src folder, clone the LoRa.c file and from Inc folder, clone LoRa.h file.
+Download [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
 then import them into your main.c:
 ```bash
 #include "LoRa.h"
