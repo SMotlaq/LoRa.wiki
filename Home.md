@@ -89,12 +89,12 @@ After these configurations, now you can transmit a set of bytes by LoRa_transmit
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
 ### Arguments
-* _LoRa: Your LoRa object
-* data: A pointer to the data you wanna send
-* length: Size of your data in Bytes
-* timeOut: Timeout in milliseconds
+* ```_LoRa```: Your LoRa object
+* ```data```: A pointer to the data you wanna send
+* ```length```: Size of your data in Bytes
+* ```timeOut```: Timeout in milliseconds
 ### Returns:
-* 1 in case of success, 0 in case of timeout
+* ```1``` in case of success, ```0``` in case of timeout
 
 ### Example:
 1. 
@@ -126,9 +126,9 @@ This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ``
 
 ```void LoRa_Receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
 ### Arguments
-* _LoRa: Your LoRa object
-* data: A pointer to the array that you want to write received bytes in it
-* length: Determines how many bytes you want to read
+* ```_LoRa```: Your LoRa object
+* ```data```: A pointer to the array that you want to write received bytes in it
+* ```length```: Determines how many bytes you want to read
 
 ### Example:
 ```bash
