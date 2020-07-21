@@ -7,11 +7,9 @@ then import them into your main.c:
 #include "LoRa.h"
 ```
 ## Initial configuration
-First of all, you have to create a LoRa object globaly:
+First of all, you have to create a LoRa object:
 ```bash
-/* USER CODE BEGIN PV */
  LoRa myLoRa;
-/* USER CODE END PV */
 ```
 Then call its constructor in the main():
 ```bash
