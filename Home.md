@@ -115,12 +115,15 @@ if(LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100) == 1){
 LoRa modules have two receive modes:
 1. Single
 2. Continuous
+
 In this library only "Continuous mode" is supported.
+
 First of all you have to enable receiving data:
 ```bash
 LoRa_startReceiving(&myLoRa);
 ```
 This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_Receive``` you can store received data into a variable.
+
 ```void LoRa_Receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
 ### Arguments
 * _LoRa: Your LoRa object
