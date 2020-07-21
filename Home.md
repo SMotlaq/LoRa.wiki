@@ -88,7 +88,7 @@ Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com
 After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
-### Arguments
+### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the data you wanna send
 * ```length```: Size of your data in Bytes
@@ -125,7 +125,7 @@ LoRa_startReceiving(&myLoRa);
 This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_Receive``` you can store received data into a variable.
 
 ```void LoRa_Receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
-### Arguments
+### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the array that you want to write received bytes in it
 * ```length```: Determines how many bytes you want to read
