@@ -4,7 +4,7 @@ then import them into your main.c:
 ```bash
 #include "LoRa.h"
 ```
-## Initial configuration
+# Initial configurations
 First of all, you have to create a LoRa object:
 ```bash
  LoRa myLoRa;
@@ -13,10 +13,12 @@ Then call its constructor in the main():
 ```bash
  myLoRa = newLoRa();
 ```
-Now, the default setting is set in myLoRa, but you must determine 5 important parameters:
+Now, the default settings are set in ```myLoRa```, but you must determine 5 important parameters:
 
- * NSS pin and port
- * Reset pin and port
+ * NSS pin
+ * NSS port
+ * Reset pin
+ * Reset port
  * The SPI used for communication
 
 ```bash
