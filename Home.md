@@ -84,12 +84,12 @@ POWER_20db  20db
 The max current must be a multiple of 5 if it is less than 120, and must be a multiple of 10 if it is greater than 120.
 Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com/SMotlaq/LoRa_third/blob/master/OCP_values.xlsx?raw=true) to know allowed currents.
 
-## Usage
+## Transmit Data
 After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
 ### Arguments
-* LoRa: Your LoRa object
+* _LoRa: Your LoRa object
 * data: A pointer to the data you wanna send
 * length: Size of your data in Bytes
 * timeOut: Timeout in milliseconds
@@ -111,3 +111,27 @@ if(LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100) == 1){
    HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
 }
 ```  
+## Receiving Data
+LoRa modules have two receive modes:
+1. Single
+2. Continuous
+In this library only "Continuous mode" is supported.
+First of all you have to enable receiving data:
+```bash
+LoRa_startReceiving(&myLoRa);
+```
+This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_Receive``` you can store received data into a variable.
+```void LoRa_Receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
+### Arguments
+* _LoRa: Your LoRa object
+* data: A pointer to the array that you want to write received bytes in it
+* length: Determines how many bytes you want to read
+
+### Example:
+```bash
+uint8_t received_data[10];
+while(1){
+  LoRa_Receive(&myLoRa, received_data, 10);
+  Hal_Delay(500);
+}
+```
