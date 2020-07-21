@@ -1,6 +1,4 @@
-# LoRa module (SX1278) library for STM32 and HAL
-
-## Installation
+# Installation
 Download [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
 then import them into your main.c:
 ```bash
@@ -82,7 +80,7 @@ POWER_20db  20db
 The max current must be a multiple of 5 if it is less than 120, and must be a multiple of 10 if it is greater than 120.
 Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com/SMotlaq/LoRa_third/blob/master/OCP_values.xlsx?raw=true) to know allowed currents.
 
-## Transmit Data
+# Transmit Data
 After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
@@ -109,7 +107,7 @@ if(LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100) == 1){
    HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
 }
 ```  
-## Receiving Data
+# Receiving Data
 LoRa modules have two receive modes:
 1. Single
 2. Continuous
