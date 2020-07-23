@@ -42,7 +42,6 @@ Other status codes:
 * ```413```: LORA_LARGE_PAYLOAD - means your data is larger than 128 bytes
 ### Example
 ```C
-char*  lora_send_data;
 char   send_data[200];
 uint16_t LoRa_status = LoRa_init(&myLoRa);
 memset(send_data,NULL,200);
