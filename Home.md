@@ -146,7 +146,7 @@ First of all you have to enable receiving data:
 ```C
 LoRa_startReceiving(&myLoRa);
 ```
-This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_receive``` you can store received data into a variable. You can call ```LoRa_recrive()``` in a timer interrupt callback (recommended) or in your main loop.
+This function changes operating mode from STANDBY to RXCONTINUOUS, then by calling ```LoRa_receive``` you can store the last received packet in a variable. You can call ```LoRa_recrive()``` in a timer interrupt callback (recommended) or in your main loop.
 
 ```void LoRa_receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
 ### Arguments:
