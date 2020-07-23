@@ -42,26 +42,19 @@ Other status codes:
 * ```413```: LORA_LARGE_PAYLOAD - means your data is larger than 128 bytes
 ### Example
 ```C
-#define size 256
-.
-.
-.
 char*  lora_send_data;
-char send_data[size];
+char   send_data[200];
 uint16_t LoRa_status = LoRa_init(&myLoRa);
-	
+memset(send_data,NULL,200);
+
 if (LoRa_status==LORA_OK){
-  lora_send_data = "LoRa is running... :)";
-  LoRa_transmit(&myLoRa, (uint8_t*)lora_send_data, 15, 100);
-		
-  memset(send_data,NULL,size);
   snprintf(send_data,sizeof(send_data),"\n\r LoRa is running... :) \n\r");
-  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, size, 200);
-  }
+  LoRa_transmit(&myLoRa, (uint8_t*)send_data, 120, 100);
+  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, 200, 200);
+}
 else{
-  memset(send_data,NULL,size);
   snprintf(send_data,sizeof(send_data),"\n\r LoRa failed :( \n\r Error code: %d \n\r", LoRa_status);
-  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, size, 200);
+  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, 200, 200);
 }
 ```
 Other parameters are set like this:
