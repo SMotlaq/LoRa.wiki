@@ -135,7 +135,7 @@ if(LoRa_transmit(&myLoRa, (uint8_t*)send_data, 12, 100) == 1){
    HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
 }
 ```  
-# Receiving Data
+# Receive Data
 LoRa modules have two receive modes:
 1. Single
 2. Continuous
