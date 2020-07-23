@@ -47,7 +47,7 @@ uint16_t LoRa_status = LoRa_init(&myLoRa);
 if (LoRa_status==LORA_OK){
   send_data = "LoRa is running... :)";
   LoRa_transmit(&myLoRa, (uint8_t*)send_data, 15, 100);
-  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, 12, 100);
+  HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, 15, 100);
 }
 else{
   sprintf(send_data, "LoRa failed :( \n\r Error code: %d", LoRa_status);
