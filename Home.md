@@ -146,9 +146,9 @@ First of all you have to enable receiving data:
 ```C
 LoRa_startReceiving(&myLoRa);
 ```
-This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_Receive``` you can store received data into a variable.
+This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ```LoRa_receive``` you can store received data into a variable. You can call ```LoRa_recrive()``` in a timer interrupt callback (recommended) or in your main loop.
 
-```void LoRa_Receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
+```void LoRa_receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
 ### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the array that you want to write received bytes in it
@@ -158,7 +158,7 @@ This function changes operating mode STANDBY to RXCONTINUOUS, then by calling ``
 ```C
 uint8_t received_data[10];
 while(1){
-  LoRa_Receive(&myLoRa, received_data, 10);
+  LoRa_receive(&myLoRa, received_data, 10);
   Hal_Delay(500);
 }
 ```
