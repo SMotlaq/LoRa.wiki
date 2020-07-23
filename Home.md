@@ -37,6 +37,7 @@ This function returns a "status code" to represent module response status. These
 * ```200```: LORA_OK - means everything is ok
 * ```404```: LORA_NOT_FOUND - means your microcontroller can not communicate with LoRa module 
 * ```503```: LORA_UNAVAILABLE - means something in LoRa settings (including NSS port/pin, RESET port/pin or SPI handler) is wrong
+
 Other status codes:
 * ```413```: LORA_LARGE_PAYLOAD - means your data is larger than 128 bytes
 ### Example
