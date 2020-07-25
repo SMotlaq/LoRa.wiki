@@ -119,6 +119,7 @@ Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com
 After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
+**NOTE: After this function, the FiFo data buffer will be cleared. It means all received packets will be deleted. If you want to read data after transmitting something, you should add a delay.**
 ### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the data you wanna send
