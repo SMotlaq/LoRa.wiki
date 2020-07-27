@@ -1,19 +1,19 @@
 # Installation
 Download or copy [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
-then import them into your project, then include LoRa.h in main.c:
+, import them into your project and then include LoRa.h in main.c:
 ```C
 #include "LoRa.h"
 ```
 # Initial configurations
-First of all, you have to create a LoRa object:
+First of all, you'll have to create a LoRa object:
 ```C
  LoRa myLoRa;
 ```
-Then call its constructor in the main():
+Then you'll have to call its constructor in your main function:
 ```C
  myLoRa = newLoRa();
 ```
-Now, the default settings are set in ```myLoRa```, but you must determine 5 important parameters:
+Now, the default settings are set in ```myLoRa```, but you must set 5 important parameters:
 
  * NSS pin
  * NSS port
@@ -29,17 +29,18 @@ myLoRa.reset_pin       = RESET_Pin;
 myLoRa.hSPIx           = &hspi3;
 ```
 
-Now, by calling ```LoRa_init()``` these settings will be written in module's memory.
+Now, calling ```LoRa_init()```, will write these settings in the module's memory.
 ```C
 LoRa_init(&myLoRa);
 ```
-This function returns a "status code" to represent module response status. These status codes are:
-* ```200```: LORA_OK - means everything is ok
-* ```404```: LORA_NOT_FOUND - means your microcontroller can not communicate with LoRa module and read silicon version 
-* ```503```: LORA_UNAVAILABLE - means something in LoRa settings (including NSS port/pin, RESET port/pin or SPI handler) is wrong
+This function returns a "status code" to represent module response status. 
+The status codes are:
+* ```200```: LORA_OK - Everything is OK.
+* ```404```: LORA_NOT_FOUND - Your microcontroller can't communicate with the LoRa module and read the 2silicon version.
+* ```503```: LORA_UNAVAILABLE - Something in LoRa's settings (i.e. NSS port/pin, RESET port/pin or SPI handler) is not correct.
 
 Other status codes:
-* ```413```: LORA_LARGE_PAYLOAD - means your data is larger than 128 bytes
+* ```413```: LORA_LARGE_PAYLOAD - Your data is larger than 128 bytes.
 ### Example
 ```C
 #include "stdio.h"
@@ -61,7 +62,7 @@ else{
   HAL_UART_Transmit(&debugUART, (uint8_t*)send_data, 200, 200);
 }
 ```
-Other parameters are set like this:
+Other parameters are set like the following:
 ```C
 myLoRa.frequency             = 434;             // default = 433 MHz
 myLoRa.spredingFactor        = SF_9;            // default = SF_7
@@ -112,15 +113,15 @@ POWER_17db  17db
 POWER_20db  20db
 ```
 ### Over current protection
-The max current must be a multiple of 5 if it is less than 120, and must be a multiple of 10 if it is greater than 120.
-Minimum value is 45 mA and maximum is 240 mA. See [this file](https://github.com/SMotlaq/LoRa_third/blob/master/OCP_values.xlsx?raw=true) to know allowed currents.
+The maximum current must be a multiple of 5 if it is less than 120, and a multiple of 10 if it is greater than 120.
+The minimum value is 45 mA and the maximum is 240 mA. See [this file](https://github.com/SMotlaq/LoRa_third/blob/master/OCP_values.xlsx?raw=true) to learn about allowed currents.
 
-# Transmit Data
-After these configurations, now you can transmit a set of bytes by LoRa_transmit function:
+# Transmitting Data
+After these configurations, now you can transmit a set of bytes using the LoRa_transmit function:
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
 
-**NOTE: After this function, the FiFo data buffer will be cleared. It means all received packets will be deleted. If you want to read data after transmitting something, you should add a delay.**
+**NOTE: After calling this function, the FiFo data buffer will be cleared. It means that all received packets will be deleted. If you want to read data after transmitting something, you should add a delay.**
 ### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the data you wanna send
@@ -149,19 +150,19 @@ LoRa modules have two receive modes:
 1. Single
 2. Continuous
 
-In this library only "Continuous mode" is supported.
+This library only supports "Continuous mode".
 
-First of all you have to enable receiving data:
+First of all, you'll have to enable receiving data:
 ```C
 LoRa_startReceiving(&myLoRa);
 ```
-This function changes operating mode from STANDBY to RXCONTINUOUS, then by calling ```LoRa_receive``` you can store the last received packet in a variable. You can call ```LoRa_receive``` in a timer interrupt callback (recommended) or in your main loop.
+This function changes operating mode from STANDBY to RXCONTINUOUS, and after that you can store the last received packet in a variable by calling ```LoRa_receive```.  You can call ```LoRa_receive``` in a timer interrupt callback (recommended) or in your main loop.
 
 ```void LoRa_receive(LoRa* _LoRa, uint8_t* data, uint8_t length)```
 ### Arguments:
 * ```_LoRa```: Your LoRa object
-* ```data```: A pointer to the array that you want to write received bytes in it
-* ```length```: Determines how many bytes you want to read
+* ```data```: A pointer to the array that you want to write received bytes in.
+* ```length```: The number of bytes you want to read.
 
 ### Example:
 ```C
