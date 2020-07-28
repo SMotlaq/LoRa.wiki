@@ -1,3 +1,24 @@
+# Hardware
+## Requirements
+* The Ra-02 LoRa module with SX1278 chip
+* 433MHz antenna
+* STM32 microcontroller
+![LoRa Ra-02](https://cdn.tindiemedia.com/images/resize/IzO2QX7doEQpY-AYqTPyBQB5Hdo=/p/fit-in/1032x688/filters:fill(fff)/i/69669/products/2018-02-09T16%3A46%3A57.338Z-Lora%2002%20breakout%20board_1.JPG)
+![433MHz antenna](https://www.botshop.co.za/wp-content/uploads/2019/07/antenna-433mhz.jpg)
+
+## Wiring
+The wire connections is like following:
+| STM pin | Module pin |
+| ------- | ---------- |
+|  SPI MISO   |    MISO    |
+|  SPI MOSI   |    MOSI    |
+|  SPI CLK   |    CLK    |
+|  a GPIO output (initially HIGH)   |    NSS    |
+|  a GPIO output (initially HIGH)  |    RST    |
+|  a GPIO input (EXTI)  |    DIO0    |
+|  3.3v   |    3.3v    |
+|  GND   |    GND    |
+
 # Installation
 Download or copy [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
 , import them into your project and then include LoRa.h in main.c:
