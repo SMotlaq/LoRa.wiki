@@ -36,7 +36,7 @@ LoRa_init(&myLoRa);
 This function returns a "status code" to represent module response status. 
 The status codes are:
 * ```200```: LORA_OK - Everything is OK.
-* ```404```: LORA_NOT_FOUND - Your microcontroller can't communicate with the LoRa module and read the 2silicon version.
+* ```404```: LORA_NOT_FOUND - Your microcontroller can't communicate with the LoRa module and read the RegVersion.
 * ```503```: LORA_UNAVAILABLE - Something in LoRa's settings (i.e. NSS port/pin, RESET port/pin or SPI handler) is not correct.
 
 Other status codes:
