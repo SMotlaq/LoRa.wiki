@@ -18,6 +18,7 @@ The wire connections is like following:
 |  a GPIO input (EXTI)  |    DIO0    |
 |  3.3v   |    3.3v    |
 |  GND   |    GND    |
+
 **Note:** The DIO0 pin has not been used yet, but it will be used in future updates 😉
 # Installation
 Download or copy [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
