@@ -7,7 +7,7 @@
 ![433MHz antenna](https://www.botshop.co.za/wp-content/uploads/2019/07/antenna-433mhz.jpg)
 
 ## Wiring
-The wire connections is like following:
+The wire connections are like following:
 | STM pin | Module pin |
 | ------- | ---------- |
 |  SPI MISO   |    MISO    |
