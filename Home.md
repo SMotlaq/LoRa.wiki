@@ -1,6 +1,6 @@
 # Hardware
 ## Requirements
-* The Ra-02 LoRa module with SX1278 chip
+* Ra-02 LoRa module with SX1278 chip
 * 433MHz antenna
 * STM32 microcontroller
 ![LoRa Ra-02](https://cdn.tindiemedia.com/images/resize/IzO2QX7doEQpY-AYqTPyBQB5Hdo=/p/fit-in/1032x688/filters:fill(fff)/i/69669/products/2018-02-09T16%3A46%3A57.338Z-Lora%2002%20breakout%20board_1.JPG)
@@ -19,7 +19,6 @@ The wire connections are like following:
 |  3.3v   |    3.3v    |
 |  GND   |    GND    |
 
-**Note:** The DIO0 pin has not been used yet, but it will be utilized in future updates 😉
 # Installation
 Download or copy [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
 , import them into your project and then include LoRa.h in main.c:
@@ -41,6 +40,8 @@ Now, the default settings are set in ```myLoRa```, but you must set 5 important 
  * NSS port
  * Reset pin
  * Reset port
+ * DIO0 port
+ * DIO0 pin
  * The SPI used for communication
 
 ```C
