@@ -49,6 +49,8 @@ myLoRa.CS_port         = NSS_GPIO_Port;
 myLoRa.CS_pin          = NSS_Pin;
 myLoRa.reset_port      = RESET_GPIO_Port;
 myLoRa.reset_pin       = RESET_Pin;
+myLoRa.DIO0_port       = DIO0_GPIO_Port;
+myLoRa.DIO0_pin        = DIO0_Pin;
 myLoRa.hSPIx           = &hspi3;
 ```
 
