@@ -15,9 +15,11 @@ The wire connections are like following:
 |  SPI CLK   |    CLK    |
 |  a GPIO output (initially HIGH)   |    NSS    |
 |  a GPIO output (initially HIGH)  |    RST    |
-|  a GPIO input (EXTI)  |    DIO0    |
+|  a GPIO input (EXTI - Rising edge)  |    DIO0    |
 |  3.3v   |    3.3v    |
 |  GND   |    GND    |
+
+**Note:** The DIO0 pin has not been used yet, but I'll add this feature asap 😉
 
 # Installation
 Download or copy [LoRa.c](https://github.com/SMotlaq/LoRa_third/blob/master/Src/LoRa.c) and [LoRa.h](https://github.com/SMotlaq/LoRa_third/blob/master/Inc/LoRa.h)
@@ -146,7 +148,7 @@ After these configurations, now you can transmit a set of bytes using the LoRa_t
 
 ```uint8_t LoRa_transmit(LoRa* _LoRa, uint8_t* data, uint8_t length, uint16_t timeout)```
 
-**NOTE: After calling this function, the FiFo data buffer will be cleared. It means that all received packets will be deleted. If you want to read data after transmitting something, you should add a delay.**
+**NOTE: After calling this function, the FiFo data buffer will be cleared. It means that all received packets will be deleted. If you want to read data just after transmitting something, you should add a delay.**
 ### Arguments:
 * ```_LoRa```: Your LoRa object
 * ```data```: A pointer to the data you wanna send
@@ -197,3 +199,11 @@ while(1){
   Hal_Delay(500);
 }
 ```
+# Signal power estimation
+The SX127x series can measure the power of the last received packet. The '''LoRa_getRSSI(...)''' can do this.
+
+```void LoRa_receive(LoRa* _LoRa)```
+### Arguments:
+* ```_LoRa```: Your LoRa object
+### Returns:
+* An integer representing the power in dBm. For example -43.
