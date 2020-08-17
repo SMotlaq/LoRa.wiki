@@ -200,9 +200,9 @@ while(1){
 }
 ```
 # Signal power estimation
-The SX127x series can measure the power of the last received packet. The '''LoRa_getRSSI(...)''' can do this.
+The SX127x series can measure the power of the last received packet. The ```LoRa_getRSSI(...)``` can do this.
 
-```void LoRa_receive(LoRa* _LoRa)```
+```int LoRa_getRSSI(LoRa* _LoRa)```
 ### Arguments:
 * ```_LoRa```: Your LoRa object
 ### Returns:
