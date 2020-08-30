@@ -36,7 +36,7 @@ Then you'll have to call its constructor in your main function:
 ```C
  myLoRa = newLoRa();
 ```
-Now, the default settings are set in ```myLoRa```, but you must set 5 important parameters:
+Now, the default settings are set in ```myLoRa```, but you must set 7 important parameters:
 
  * NSS pin
  * NSS port
